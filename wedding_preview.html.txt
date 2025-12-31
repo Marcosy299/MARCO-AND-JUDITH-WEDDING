@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco & Judith | Wedding Invitation Preview</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:0;background:#fff4f2;color:#4a3636;}
+#intro{position:fixed;inset:0;background:#fdeeee;display:flex;justify-content:center;align-items:center;z-index:2000;text-align:center;}
+#intro button{padding:12px 25px;border:none;background:#c46b78;color:#fff;border-radius:30px;cursor:pointer;}
+.card{max-width:800px;margin:50px auto;padding:30px;background:rgba(255,250,248,.95);border-radius:18px;text-align:center;box-shadow:0 15px 35px rgba(196,107,120,.25);}
+.divider{height:2px;width:120px;background:linear-gradient(90deg,transparent,#c46b78,transparent);margin:20px auto;}
+.countdown{margin:25px 0;font-weight:bold;color:#c46b78;}
+.story, .dresscode, .maps, .rsvp{margin-top:30px;text-align:left;}
+.dress-circle{display:inline-block;width:50px;height:50px;border-radius:50%;margin:0 5px;}
+#musicBtn{position:fixed;bottom:20px;right:20px;background:#c46b78;color:#fff;padding:10px 15px;border-radius:30px;border:none;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div id="intro">
+  <div>
+    <h1>M ♥ J</h1>
+    <p>Marco & Judith</p>
+    <button id="enterBtn">Enter Invitation</button>
+  </div>
+</div>
+
+<!-- Hidden YouTube Audio -->
+<div style="display:none;">
+  <iframe id="palagiAudio" src="https://www.youtube.com/embed/_GizC-HxxiM?autoplay=1&loop=1&playlist=_GizC-HxxiM&controls=0&modestbranding=1&iv_load_policy=3" allow="autoplay"></iframe>
+</div>
+
+<button id="musicBtn">⏸ Pause Music</button>
+
+<div class="card">
+  <h2>We joyfully invite you to celebrate the wedding of</h2>
+  <h1>Marco</h1>
+  <div class="divider"></div>
+  <h1>Judith</h1>
+  <p class="countdown" id="timer">Loading countdown...</p>
+
+  <div class="story">
+    <h3>Our Story</h3>
+    <p>Amid the books, lesson plans, and the ringing of the bell at San Nicolas High School, the story of Marco and Judith began. This is not a tale of love at first sight, but of quiet understanding—small, meaningful moments that slowly opened their hearts to each other.</p>
+  </div>
+
+  <div class="dresscode">
+    <h3>Dress Code</h3>
+    <div class="dress-circle" style="background:#f4c2c2;"></div>
+    <div class="dress-circle" style="background:#c46b78;"></div>
+    <div class="dress-circle" style="background:#f7e6d7;"></div>
+    <div class="dress-circle" style="background:#e8e8e8;"></div>
+    <p>Gentlemen – Formal/Semi-Formal | Ladies – Formal/Semi-Formal</p>
+  </div>
+
+  <div class="maps">
+    <h3>Wedding Locations</h3>
+    <p>Ceremony & Reception Maps Embedded</p>
+  </div>
+
+  <div class="rsvp">
+    <h3>RSVP</h3>
+    <p>Embedded Google Form goes here</p>
+  </div>
+</div>
+
+<script>
+// Countdown Timer
+const weddingDate=new Date("March 07, 2026 09:00:00").getTime();
+const timerEl=document.getElementById("timer");
+setInterval(()=>{
+  const now=new Date().getTime();
+  const d=weddingDate-now;
+  if(d<=0){timerEl.innerHTML="Today is the day! 💍"; return;}
+  const days=Math.floor(d/(1000*60*60*24));
+  const h=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  const m=Math.floor((d%(1000*60*60))/(1000*60));
+  const s=Math.floor((d%(1000*60))/1000);
+  timerEl.innerHTML=`${days} Days • ${h} Hours • ${m} Minutes • ${s} Seconds`;
+},1000);
+
+// Intro button and music
+let playing=true;
+const enterBtn=document.getElementById("enterBtn");
+const musicBtn=document.getElementById("musicBtn");
+const palagiAudio=document.getElementById("palagiAudio");
+
+enterBtn.onclick=()=>{
+  document.getElementById("intro").style.display="none";
+  palagiAudio.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+};
+
+musicBtn.onclick=()=>{
+  if(playing){
+    palagiAudio.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');
+    musicBtn.textContent="🎶 Play Music";
+  }else{
+    palagiAudio.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+    musicBtn.textContent="⏸ Pause Music";
+  }
+  playing=!playing;
+};
+</script>
+
+</body>
+</html>
